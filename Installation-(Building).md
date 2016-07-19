@@ -1,3 +1,5 @@
+## Build Requirements
+
 First, let's make sure you have everything you need to install and run TightBlog:
 
 * Java Development Kit, specifically the Java 2 SE 1.8 JDK or more recent. The computer on which you install TightBlog should already have the JDK installed and configured.
@@ -10,4 +12,12 @@ First, let's make sure you have everything you need to install and run TightBlog
 
 * Apache Maven (any relatively recent version), to build the TightBlog WAR file.
 
-* (Optional) Additional blog themes besides the five that TightBlog ships with.  While the TightBlog UI allows theme customization, you may find it faster to preload an already defined theme for bloggers to use.  Additional themes can be added (and others removed) from the src/main/webapp/themes folder of the TightBlog distribution.
+* (Optional) Additional blog themes besides the five that TightBlog ships with.  While the TightBlog UI allows theme customization, you may find it faster to preload an already defined theme for bloggers to use.
+
+## Building TightBlog
+
+1. From the [releases page](https://github.com/gmazza/tightblog/releases), download and uncompress either the ZIP or .tar.gz versions.  
+
+1. If you have any weblog themes you wish to add (or remove) from your TightBlog installation, do so now from the `tightblog/src/main/webapp/themes` folder.
+
+1. From the tightblog folder, run `mvn clean install` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the WAR will be located in the `target` folder.
