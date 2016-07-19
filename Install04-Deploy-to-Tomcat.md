@@ -111,8 +111,8 @@ And make sure you do this for every connector through which you use TightBlog. F
 
 ### Tomcat: Setup SSL
 
-If this is an external-facing website, best to configure SSL so passwords and other sensitive data don't go out in cleartext. See the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> and make the necessary alterations listed in the &lt;security-constraint/> section of the <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/WEB-INF/web.xml">web.xml</a> supplied in the WAR.
-
+It's assumed you've already configured the TightBlog web.xml as described in the <a href="https://github.com/gmazza/tightblog/wiki/Install02-Building">Building</a> instructions to use SSL, next follow the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> to activate SSL on the container.
+  
 ### Tomcat: Deploy TightBlog 
 Refer to the Tomcat documentation for information on the various ways to deploy a WAR. By renaming the TightBlog WAR to TightBlog.war and placing it in the webapps directory of a running Tomcat instance (one method), you should be able to access TightBlog at `http[s]://mydomain:port/TightBlog` (the /TightBlog portion comes from the name of the WAR.)  Another way to deploy is to use the <a href="https://tomcat.apache.org/tomcat-8.5-doc/manager-howto.html">Tomcat Manager application</a>.
 
