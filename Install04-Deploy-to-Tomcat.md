@@ -71,14 +71,15 @@ The database and/or mail options can also be configured via JNDI instead of the 
 
 Instead of creating and configuring a context.xml in the WAR, you may <a href="http://tomcat.apache.org/tomcat-8.5-doc/config/context.html#Defining_a_context">store this configuration with Tomcat</a> in the tomcat/conf/server.xml file.  For example, with the same mail connection as above:
 
-      <Host name="localhost"  appBase="webapps" 
+<pre>
+      &lt;Host name="localhost"  appBase="webapps" 
             unpackWARs="true" autoDeploy="true"> 
 
-        <Context 
+        &lt;Context 
           path="/TightBlog" 
           docBase="TightBlog" 
           antiResourceLocking="false"> 
-          <Resource name="mail/Session" 
+          &lt;Resource name="mail/Session" 
             auth="Container" 
             type="javax.mail.Session" 
 
@@ -86,9 +87,9 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
             mail.smtp.host="smtp.gmail.com" 
             ...rest of properties same as above...
           /> 
-        </Context> 
-      </Host> 
-
+        &lt;/Context> 
+      &lt;/Host> 
+</pre>
 ### Add JDBC Driver and JavaMail API Files
 
 You will also need to place some additional jars in the Tomcat `lib` directory:
@@ -101,7 +102,7 @@ You will also need to place some additional jars in the Tomcat `lib` directory:
 TightBlog supports internationalization (I18N), but on Tomcat some additional configuration is necessary. You must ensure that Tomcat's URI encoding is set to UTF-8. You can do this by editing the Tomcat configuration file conf/server.xml and adding URIEncoding=”UTF-8” to each connector element, as shown below:
 
 <pre>
-   <Connector port="8080" maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
+   &lt;Connector port="8080" maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
       enableLookups="false" redirectPort="8443" debug="0" acceptCount="100"
       connectionTimeout="20000" disableUploadTimeout="true" URIEncoding="UTF-8" />
 </pre>
