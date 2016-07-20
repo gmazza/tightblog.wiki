@@ -36,17 +36,29 @@ These Models are in turn grouped together in the <a href="https://github.com/gma
 
 <em>Note:</em>  The velocity names above ($utils, $model, etc.) are defined by the getModelName() method in each of the Models, and are tied via a Java Map to the model class (i.e., Map&lt;String, Model>) in the Model.getModelMap() method called by the Processors (e.g., <a href=" ">PageProcessor</a>) when tasked with rendering a page.  Any two or more Models which should not be provided at the same time (due to overlapping functionality) are given the same name (`$model`) to guard against them being simultaneously defined in the model map.
 
-The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  (In cases of accessors, the "get" stem can be omitted.)  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
+The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  (The pojos available are generally a subset of those available in the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/java/org/apache/roller/weblogger/pojos">pojos</a> folder).  In cases of accessors, the "get" stem can be omitted.  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
 
-<code>
+<pre>
 public String themeResource(String theme, String filePath) { 
     return getSite() + "/themes/" + theme + "/" + filePath;
 }
-</code>
+</pre>
 
 Within a Velocity template, the above method may be called as follows:
 
-<code>
+<pre>
 &lt;script type="application/x-javascript" src="$url.themeResource('gaurav', 'js/searchhi.js')">&lt;/script>
-</code>
+</pre>
 
+Another example, of getting a pojo's data from a model, the PageModel defines the following method:
+
+<pre>
+public Weblog getWeblog() { return ...; }
+</pre>
+
+...from which in the Velocity template, any of Weblog's fields which have a getXXX() accessor can be obtained as follows:
+
+<pre>
+&lt;p>$model.weblog.name&lt;/p>
+&lt;p>$model.weblog.description&lt;/p>
+</pre>
