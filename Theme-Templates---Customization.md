@@ -34,18 +34,19 @@ These Models are in turn grouped together in the <a href="https://github.com/gma
 </table>
 
 
-Notes:
+<em>Note:</em>  The velocity names above ($utils, $model, etc.) are defined by the getModelName() method in each of the Models, and are tied via a Java Map to the model class (i.e., Map&lt;String, Model>) in the Model.getModelMap() method called by the Processors (e.g., <a href=" ">PageProcessor</a>) when tasked with rendering a page.  Any two or more Models which should not be provided at the same time (due to overlapping functionality) are given the same name (`$model`) to guard against them being simultaneously defined in the model map.
 
-* The velocity names above ($utils, $model, etc.) are defined by the getModelName() method in each of the Models, and are tied via a Java Map to the model class (i.e., Map&lt;String, Model>) in the Model.getModelMap() method called by the Processors (e.g., <a href=" ">PageProcessor</a>) when tasked with rendering a page.  Where two models have the same name, only one may be defined within the Model Set.
-
-* The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  (In cases of accessors, the "get" stem can be omitted.)  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
+The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  (In cases of accessors, the "get" stem can be omitted.)  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
 
 <code>
-public String themeResource(String theme, String filePath) { return ... }
+public String themeResource(String theme, String filePath) { 
+    return getSite() + "/themes/" + theme + "/" + filePath;
+}
 </code>
 
 Within a Velocity template, the above method may be called as follows:
 
 <code>
-
+&lt;script type="application/x-javascript" src="$url.themeResource('gaurav', 'js/searchhi.js')">&lt;/script>
 </code>
+
