@@ -1,6 +1,6 @@
 Below is an illustration of the templates list page in TightBlog:
 
-![Templates Tab](https://raw.githubusercontent.com/gmazza/tightblog/master/docs/Templates.png)
+![Templates Tab](https://raw.githubusercontent.com/gmazza/tightblog/master/etc/Templates.png)
 
 A blog theme consists of multiple templates, where each template is of a given [ComponentType](https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/apache/roller/weblogger/pojos/Template.java#L42).  TightBlog comes pre-packaged with five different themes, the TightBlog installer may choose to add or remove themes as explained in the Installation wiki pages.
 
