@@ -58,6 +58,8 @@ Notes:
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
+* <em><strong>For future TightBlog 2.x only:</strong></em> Only the mail.smtp.user and mail.smtp.password properties need to be overridden if you are using GMail as the other defaults listed above are all enabled in the root tightblog.properties file.  The <code>mail.configurationType</code> setting is ignored.  If you're not using GMail, override whatever other defaults given above as appropriate.
+
 ### JNDI configuration (optional)
 
 The database and/or mail options can also be configured via JNDI instead of the property files, as explained in this <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/META-INF/context.xml-example">sample context.xml</a> in the TightBlog distribution.  This would perhaps be done to take advantage of the application server's mail configuration or database connection pooling functionality.  Remove the above mail and/or database configuration from the properties file and replace with the following (using the JNDI name values appropriate for your configuration):
@@ -90,6 +92,21 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
         &lt;/Context> 
       &lt;/Host> 
 </pre>
+
+* <em><strong>For future TightBlog 2.x only:</strong></em> If using JNDI for mail configuration, configuration process has changed, with the <code>mail.configurationType</code> setting now ignored.  In addition to the servlet container configuration mentioned above, you'll need to add the following entries to your Spring override file in the Tomcat lib folder (creating it if necessary), configured as follows:
+
+<pre>
+    &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
+        &lt;beans:property name="jndiName" value="java:comp/env/${mail.jndi.name}"/>
+    &lt;/beans:bean>
+
+    &lt;beans:bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+        &lt;beans:property name="session" ref="jndiMailSession"/>
+    &lt;/beans:bean>
+</pre>
+
+The above will override the standard property file-based mail configuration.
+
 ### Add JDBC Driver and JavaMail API Files
 
 You will also need to place some additional jars in the Tomcat `lib` directory:
