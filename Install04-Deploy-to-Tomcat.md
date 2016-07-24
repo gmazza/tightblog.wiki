@@ -2,7 +2,7 @@ Deploying TightBlog to the Tomcat servlet container involves creating a TightBlo
 
 ### Create TightBlog Configuration File
 
-Normally, just a tightblog-custom.properties file, overriding whatever default values desired from the distribution's <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/org/apache/roller/weblogger/config/tightblog.properties">tightblog.properties</a> file is sufficient.  Certain rare and advanced configuration can be done by overriding <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml">Spring configuration settings</a> with a tightblog-custom.xml file.  For Tomcat, these files can simply be placed at the top-level `apache-tomcat-X.Y.Z\lib` folder and will be detected and used by the TightBlog war.
+Normally, just a tightblog-custom.properties file, overriding any default values desired from the distribution's <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/org/apache/roller/weblogger/config/tightblog.properties">tightblog.properties</a> file is sufficient.  Some advanced configuration may need to be done by overriding <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml">Spring configuration settings</a> with a tightblog-custom.xml file.  For Tomcat, these files can simply be placed at the top-level `apache-tomcat-X.Y.Z\lib` folder and will be detected and used by the TightBlog war.
 
 The below provides a sample tightblog-custom.properties file.  Good to review the tightblog.properties file for additional fields you may wish to override.  You'll just need one of the three blocks shown below for database access, so your actual file will likely be much smaller:
 
@@ -58,7 +58,32 @@ Notes:
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
-* <em><strong>For future TightBlog 2.x only:</strong></em> Only the mail.smtp.user and mail.smtp.password properties need to be overridden if you are using GMail as the other defaults listed above are all enabled in the root tightblog.properties file.  The <code>mail.configurationType</code> setting is ignored.  If you're not using GMail, override whatever other defaults given above as appropriate.
+* <em><strong>For future TightBlog 2.x only:</strong></em> Only the mail.smtp.user and mail.smtp.password properties need to be overridden if GMail is being used as the other defaults listed above are all enabled in the root tightblog.properties file.  The <code>mail.configurationType</code> setting is ignored.  If not using GMail, override any other defaults as appropriate for your mail server.
+
+### Spring XML Configuration Overriding
+
+Should you in the future wish to override any of the Spring XML configuration, that can be done by adding the following tightblog-custom.xml file in your Tomcat lib folder.  This configuration will be picked up automatically by TightBlog:
+
+<pre>
+&lt;beans:beans xmlns="http://www.springframework.org/schema/security"
+             xmlns:beans="http://www.springframework.org/schema/beans"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:context="http://www.springframework.org/schema/context"
+             xsi:schemaLocation="http://www.springframework.org/schema/beans
+          http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+          http://www.springframework.org/schema/context
+          http://www.springframework.org/schema/context/spring-context-4.3.xsd">
+
+    &lt;context:property-placeholder location="classpath:tightblog-custom.properties"
+                                  order="1" ignore-unresolvable="true" ignore-resource-not-found="true"/>
+    &lt;context:property-placeholder location="classpath:org/apache/roller/weblogger/config/tightblog.properties"
+                                  order="2"/>
+
+
+    &lt;!-- Place overrides here -->
+
+&lt;/beans:beans>
+</pre>
 
 ### JNDI configuration (optional)
 
@@ -93,7 +118,7 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
       &lt;/Host> 
 </pre>
 
-* <em><strong>For future TightBlog 2.x only:</strong></em> If using JNDI for mail configuration, configuration process has changed, with the <code>mail.configurationType</code> setting now ignored.  In addition to the servlet container configuration mentioned above, you'll need to add the following entries to your Spring override file in the Tomcat lib folder (creating it if necessary), configured as follows:
+* <em><strong>For future TightBlog 2.x only:</strong></em> If using JNDI for mail configuration, the configuration process has changed, with the <code>mail.configurationType</code> setting now ignored.  In addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
 
 <pre>
     &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
