@@ -122,7 +122,7 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
       &lt;/Host> 
 </pre>
 
-* <em><strong>For future TightBlog 2.x only:</strong></em> If using JNDI for mail configuration, the configuration process has changed, with the <code>mail.configurationType</code> setting now ignored.  In addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
+* <em><strong>For future TightBlog 2.x only:</strong></em> For JNDI usage, the <code>db.configurationType</code> and <code>mail.configurationType</code> settings are now ignored.  JNDI will be used for database connections if and only if <code>database.jndi.name</code> is configured above (with the alternative <code>database.jdbc.*</code> properties ignored if it is).  For mail configuration, in addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
 
 <pre>
     &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
