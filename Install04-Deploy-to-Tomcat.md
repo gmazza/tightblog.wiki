@@ -91,9 +91,9 @@ The database and/or mail options can also be configured via JNDI instead of the 
 
 <pre>
    database.configurationType=jndi
-   database.jndi.name=jdbc/TightBlogdb
+   database.jndi.name=java:comp/env/jdbc/TightBlogdb
    mail.configurationType=jndi
-   mail.jndi.name=mail/Session
+   mail.jndi.name=java:comp/env/mail/Session
 </pre> 
 
 Instead of creating and configuring a context.xml in the WAR, you may <a href="http://tomcat.apache.org/tomcat-8.5-doc/config/context.html#Defining_a_context">store this configuration with Tomcat</a> in the tomcat/conf/server.xml file.  For example, with the same mail connection as above:
@@ -122,7 +122,7 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
 
 <pre>
     &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
-        &lt;beans:property name="jndiName" value="java:comp/env/${mail.jndi.name}"/>
+        &lt;beans:property name="jndiName" value="${mail.jndi.name}"/>
     &lt;/beans:bean>
 
     &lt;beans:bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
