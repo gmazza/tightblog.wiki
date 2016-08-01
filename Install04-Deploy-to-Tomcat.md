@@ -54,11 +54,15 @@ Notes:
 
 * The above configuration relies on the default `db` value for authentication.method, use 'ldap' for <a href="https://cwiki.apache.org/confluence/display/TightBlog/TightBlog+5.1+with+LDAP">LDAP Authentication</a>.
 
+* TightBlog uses [EclipseLink](http://www.eclipse.org/eclipselink/#jpa) by default as its JPA implementation.  
+<a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.  (For JNDI discussed below, this configuration should be done within your app container's context configuration instead.)
+
 * The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the scripts in `src/main/resources/sql/{your database}`, just remove this option.
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
 * <em><strong>For future TightBlog 2.x only:</strong></em> Only the mail.smtp.user and mail.smtp.password properties need to be overridden if GMail is being used as the other defaults listed above are all enabled in the root tightblog.properties file.  The <code>mail.configurationType</code> setting is ignored.  If not using GMail, override any other defaults as appropriate for your mail server.
+
 
 ### Spring XML Configuration Overriding
 
