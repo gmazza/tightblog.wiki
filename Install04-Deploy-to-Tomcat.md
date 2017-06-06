@@ -37,13 +37,14 @@ database.jdbc.password=tiger
 # eclipselink.logging.level=FINE
 
 # Mail config sample for a gmail account, uncomment config once filled in with real data.
-mail.configurationType=properties
+#If using Gmail, only the following two properties need be defined (rest configured in parent tightblog.properties)
+#mail.smtp.user=blah.blah@gmail.com
+#mail.smtp.password=blahspassword
+#If not using Gmail, configure these values additionally
 #mail.transport.protocol=smtp
 #mail.smtp.host=smtp.gmail.com
 #mail.smtp.port=587
 #mail.smtp.auth=true
-#mail.smtp.user=blah.blah@gmail.com
-#mail.smtp.password=blahspassword
 #mail.smtp.starttls.enable=true
 #mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
 #mail.smtp.socketFactory.port=587
@@ -60,8 +61,6 @@ Notes:
 * The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the scripts in `src/main/resources/sql/{your database}`, just remove this option.
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
-
-* <em><strong>For future TightBlog 2.x only:</strong></em> Only the mail.smtp.user and mail.smtp.password properties need to be overridden if GMail is being used as the other defaults listed above are all enabled in the root tightblog.properties file.  The <code>mail.configurationType</code> setting is ignored.  If not using GMail, override any other defaults as appropriate for your mail server.
 
 
 ### Spring XML Configuration Overriding
@@ -96,7 +95,6 @@ The database and/or mail options can also be configured via JNDI instead of the 
 <pre>
    database.configurationType=jndi
    database.jndi.name=java:comp/env/jdbc/TightBlogdb
-   mail.configurationType=jndi
    mail.jndi.name=java:comp/env/mail/Session
 </pre> 
 
@@ -116,13 +114,13 @@ Instead of creating and configuring a context.xml in the WAR, you may <a href="h
 
             mail.transport.protocol="smtp" 
             mail.smtp.host="smtp.gmail.com" 
-            ...rest of properties same as above...
+            ...rest of properties same as above or (if using Gmail) in embedded tightblog.properties file...
           /> 
         &lt;/Context> 
       &lt;/Host> 
 </pre>
 
-* <em><strong>For future TightBlog 2.x only:</strong></em> For mail configuration the <code>mail.configurationType</code> setting is now ignored.  To use JNDI for mail, in addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
+* To use JNDI for mail, in addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
 
 <pre>
     &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
