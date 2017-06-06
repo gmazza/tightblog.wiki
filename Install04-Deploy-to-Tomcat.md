@@ -140,7 +140,7 @@ You will also need to place some additional jars in the Tomcat `lib` directory:
 
 * JDBC Driver Jars, normally `mysql-connnector-java-xxx-bin.jar` if you're using MySQL, `postgresql-xxxx.jar` for PostgreSQL, or `derbyclient.jar` for Derby. Once they are in your classpath, TightBlog's database subsystem will be able to find and use them.  Download them from your database vendor/provider.
 
-* Java Mail and Activation. Download them from Oracle (https://java.net/projects/javamail/pages/Home).  (They don't work when placed within the TightBlog distribution directly.)
+* Java Mail and Activation. Download from GitHub (https://javaee.github.io/javamail/).  (They won't work when placed within the TightBlog distribution directly.)
 
 ### Tomcat: Set URI Encoding 
 TightBlog supports internationalization (I18N), but on Tomcat some additional configuration is necessary. You must ensure that Tomcat's URI encoding is set to UTF-8. You can do this by editing the Tomcat configuration file conf/server.xml and adding URIEncoding=”UTF-8” to each connector element, as shown below:
