@@ -2,7 +2,7 @@ The data model has changed in the following ways between TightBlog 1 and TightBl
 
 TightBlog 1.0 Database table script: <a href="https://github.com/gmazza/tightblog/blob/79e86aadf2a066608f7c890292407add3a7a9b53/app/src/main/resources/sql/createdb.vm">here</a>
 
-TightBlog 2.0 Database table script (as of mid-Jan 2017): <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/sql/createdb.vm">here</a>
+TightBlog 2.0 Database table script: <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/sql/createdb.vm">here</a>
 
 Database Changes:
 
