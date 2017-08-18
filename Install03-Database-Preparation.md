@@ -9,7 +9,6 @@ __WARNING__ These are sample scripts, for security use different usernames & pas
     password: *****
     mysql> create database TightBlogdb DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
     mysql> grant all on TightBlogdb.* to scott@'%' identified by '?????';
-    mysql> grant all on TightBlogdb.* to scott@localhost identified by '?????';
     mysql> exit;
 
 ### Apache Derby
