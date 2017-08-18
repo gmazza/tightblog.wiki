@@ -2,7 +2,7 @@ Deploying TightBlog to the Tomcat servlet container involves creating a TightBlo
 
 ### Create TightBlog Configuration File
 
-Normally, just a tightblog-custom.properties file, overriding any default values desired from the distribution's <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/org/apache/roller/weblogger/config/tightblog.properties">tightblog.properties</a> file is sufficient.  Some advanced configuration may need to be done by overriding <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml">Spring configuration settings</a> with a tightblog-custom.xml file.  For Tomcat, these files can simply be placed at the top-level `apache-tomcat-X.Y.Z\lib` folder and will be detected and used by the TightBlog war.
+Normally, just a tightblog-custom.properties file, overriding any default values desired from the distribution's <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/tightblog.properties">tightblog.properties</a> file is sufficient.  Some advanced configuration may need to be done by overriding <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml">Spring configuration settings</a> with a tightblog-custom.xml file.  For Tomcat, these files can simply be placed at the top-level `apache-tomcat-X.Y.Z\lib` folder and will be detected and used by the TightBlog war.
 
 The below provides a sample tightblog-custom.properties file.  Good to review the tightblog.properties file for additional fields you may wish to override.  You'll just need one of the three blocks shown below for database access, so your actual file will likely be much smaller:
 
