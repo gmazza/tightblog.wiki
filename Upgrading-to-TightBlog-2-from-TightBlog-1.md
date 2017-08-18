@@ -1,6 +1,4 @@
-(This page should not be considered complete until TightBlog 2 is released as additional database changes may occur.)  
-
-The data model has changed in the following ways between TightBlog 1 and the not-yet-released TightBlog 2.  After making the following changes (perhaps good to back up your database first in case of problems occurring), upgrading to TightBlog 2 should be as simple as swapping out the TightBlog 1 WAR with the TightBlog 2 WAR.
+The data model has changed in the following ways between TightBlog 1 and TightBlog 2.  After making the following changes (perhaps good to back up your database first in case of problems occurring), upgrading to TightBlog 2 should be as simple as swapping out the TightBlog 1 WAR with the TightBlog 2 WAR.
 
 TightBlog 1.0 Database table script: <a href="https://github.com/gmazza/tightblog/blob/79e86aadf2a066608f7c890292407add3a7a9b53/app/src/main/resources/sql/createdb.vm">here</a>
 
