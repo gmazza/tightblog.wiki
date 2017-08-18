@@ -24,7 +24,7 @@ These Models are in turn grouped together in the <a href="https://github.com/gma
 <tr><th>Model Set</th><th>Purpose</th><th>*Models contained</th></tr>
 </thead>
 <tbody>
-<tr><td>PageModelSet</td><td>Standard rending of blog pages</td><td>page, utilities, url, planet</td></tr>
+<tr><td>PageModelSet</td><td>Standard rending of blog pages</td><td>page, utilities, url</td></tr>
 <tr><td>PreviewModelSet</td><td>Blog entry and theme previews prior to publishing</td><td>page, utilities, url</td></tr>
 <tr><td>FeedModelSet</td><td>Atom Feed generation</td><td>feed, utilities, url</td></tr>
 <tr><td>SearchModelSet</td><td>Blog reader text searching</td><td>searchResults, utilities, url</td></tr>
