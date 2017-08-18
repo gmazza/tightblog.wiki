@@ -20,4 +20,4 @@ First, let's make sure you have everything you need to install and run TightBlog
 
 1. If you have any weblog themes you wish to add (or remove) from your TightBlog installation, do so now from the `tightblog/src/main/webapp/themes` folder.
 
-1. From the tightblog folder, run `mvn clean install` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the tightblog.war that you will deploy on your servlet container will be located in the `target` folder.
+1. From the tightblog folder, run `mvn clean install` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the tightblog.war that you will deploy on your servlet container will be located in the `target` folder.  If you plan on making this the default application for Tomcat, rename the file to ROOT.war before deploying it.
