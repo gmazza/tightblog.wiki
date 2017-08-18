@@ -18,8 +18,6 @@ First, let's make sure you have everything you need to install and run TightBlog
 
 1. From the [releases page](https://github.com/gmazza/tightblog/releases), download and uncompress either the ZIP or .tar.gz versions.  
 
-1. To activate <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">SSL</a> for the application (highly recommended for security), uncomment and make the necessary alterations listed in the &lt;security-constraint/> section of the <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/WEB-INF/web.xml">web.xml</a> file in the `src/main/webapp/WEB-INF` folder of the download.
-
 1. If you have any weblog themes you wish to add (or remove) from your TightBlog installation, do so now from the `tightblog/src/main/webapp/themes` folder.
 
 1. From the tightblog folder, run `mvn clean install` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the tightblog.war that you will deploy on your servlet container will be located in the `target` folder.
