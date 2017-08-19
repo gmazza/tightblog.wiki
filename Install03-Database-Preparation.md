@@ -2,7 +2,7 @@ While the TightBlog installation process will create the database tables, you'll
 
 __WARNING__ These are sample scripts, for security use different usernames & passwords, and good to choose a different database name as well.
 
-### MySQL (5.6 or more recent required)
+### MySQL
 
     % sudo service mysql start
     % mysql -u root -p
