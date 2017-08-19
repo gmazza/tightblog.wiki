@@ -65,7 +65,7 @@ Notes:
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
-### Spring XML Configuration Overriding
+### Spring XML Configuration Overriding (optional)
 
 Should you in the future wish to override any of the Spring XML configuration, that can be done by adding a tightblog-custom.xml similar to the below in your Tomcat lib folder.  This configuration will be picked up automatically by TightBlog:
 
