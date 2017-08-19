@@ -8,17 +8,13 @@ The below provides a sample tightblog-custom.properties file.  Good to review th
 
 <pre>
 installation.type=auto
-mediafiles.storage.dir=/home/gmazza/work/tightblog-dbs/mediafiles
-search.index.dir=/home/gmazza/work/tightblog-dbs/searchindex
+
+mediafiles.storage.dir=/home/gmazza/tbfiles/mediafiles
+
+search.enabled=false
+#search.index.dir=/home/gmazza/tbfiles/searchindex
 
 database.configurationType=jdbc
-
-#Derby sample
-#database.jdbc.driverClass=org.apache.derby.jdbc.ClientDriver
-#database.jdbc.connectionURL=jdbc:derby://localhost:1527//home/gmazza/work/tightblog-dbs/MYTIGHTBLOGDB
-#Derby doesn't use authentication, any values below would be fine.
-#database.jdbc.username=app
-#database.jdbc.password=app
 
 #MySQL sample
 database.jdbc.driverClass=com.mysql.jdbc.Driver
@@ -32,8 +28,15 @@ database.jdbc.password=tiger
 #database.jdbc.username=scott
 #database.jdbc.password=tiger
 
-# EclipseLink debugging (filepath cannot be simplified via ${catalina.base} as above)
-# eclipselink.logging.file=/home/gmazza/work/apache-tomcat-8.0.30/logs/eclipselink-tomcat.log
+#Derby sample
+#database.jdbc.driverClass=org.apache.derby.jdbc.ClientDriver
+#database.jdbc.connectionURL=jdbc:derby://localhost:1527//home/gmazza/work/tightblog-dbs/MYTIGHTBLOGDB
+#Derby doesn't use authentication, any values below would be fine.
+#database.jdbc.username=app
+#database.jdbc.password=app
+
+# EclipseLink debugging (if needed for troubleshooting)
+# eclipselink.logging.file=/home/gmazza/work/apache-tomcat-x.y.z/logs/eclipselink-tomcat.log
 # eclipselink.logging.level=FINE
 
 # Mail config sample for a gmail account, uncomment config once filled in with real data.
@@ -53,7 +56,7 @@ database.jdbc.password=tiger
 
 Notes:
 
-* The above configuration relies on the default `db` value for authentication.method, use 'ldap' for <a href="https://cwiki.apache.org/confluence/display/TightBlog/TightBlog+5.1+with+LDAP">LDAP Authentication</a>.
+* The above configuration relies on the default `db` value for authentication.method, use 'ldap' for <a href="https://cwiki.apache.org/confluence/display/roller/roller+5.1+with+LDAP">LDAP Authentication</a>.
 
 * TightBlog uses [EclipseLink](http://www.eclipse.org/eclipselink/#jpa) by default as its JPA implementation.  
 <a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.  (For JNDI discussed below, this configuration should be done within your app container's context configuration instead.)
@@ -62,10 +65,9 @@ Notes:
 
 * The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
-
 ### Spring XML Configuration Overriding
 
-Should you in the future wish to override any of the Spring XML configuration, that can be done by adding the following tightblog-custom.xml file in your Tomcat lib folder.  This configuration will be picked up automatically by TightBlog:
+Should you in the future wish to override any of the Spring XML configuration, that can be done by adding a tightblog-custom.xml similar to the below in your Tomcat lib folder.  This configuration will be picked up automatically by TightBlog:
 
 <pre>
 &lt;beans:beans xmlns="http://www.springframework.org/schema/security"
@@ -136,11 +138,11 @@ The above will override the standard property file-based mail configuration.
 
 ### Add JDBC Driver and JavaMail API Files
 
-You will also need to place some additional jars in the Tomcat `lib` directory:
+You will also need to place some additional jars in the Tomcat `lib` directory (they won't work within the TightBlog WAR):
 
 * JDBC Driver Jars, normally `mysql-connnector-java-xxx-bin.jar` if you're using MySQL, `postgresql-xxxx.jar` for PostgreSQL, or `derbyclient.jar` for Derby. Once they are in your classpath, TightBlog's database subsystem will be able to find and use them.  Download them from your database vendor/provider.
 
-* Java Mail and Activation. Download from GitHub (https://javaee.github.io/javamail/).  (They won't work when placed within the TightBlog distribution directly.)
+* Java Mail and Activation. Download from GitHub (https://javaee.github.io/javamail/).
 
 ### Tomcat: Set URI Encoding 
 TightBlog supports internationalization (I18N), but on Tomcat some additional configuration is necessary. You must ensure that Tomcat's URI encoding is set to UTF-8. You can do this by editing the Tomcat configuration file conf/server.xml and adding URIEncoding=”UTF-8” to each connector element, as shown below:
@@ -151,15 +153,15 @@ TightBlog supports internationalization (I18N), but on Tomcat some additional co
       connectionTimeout="20000" disableUploadTimeout="true" URIEncoding="UTF-8" />
 </pre>
 
-And make sure you do this for every connector through which you use TightBlog. For example, if you use the AJP connector or HTTPS connector you need to add the URIEncoding="UTF-8" attribute to those connectors as well.
+Make sure you do this for every connector through which you use TightBlog. For example, if you use the AJP connector or HTTPS connector you need to add the URIEncoding="UTF-8" attribute to those connectors as well.
 
 ### Tomcat: Setup SSL
 
-It's assumed you've already configured the TightBlog web.xml as described in the <a href="https://github.com/gmazza/tightblog/wiki/Install02-Building">Building</a> instructions to use SSL, next follow the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> to activate SSL on the container.
+TightBlog's WAR is configured to use 100% SSL by default, make sure you follow the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> to activate SSL on the container.
   
 ### Tomcat: Deploy TightBlog 
-Refer to the Tomcat documentation for information on the various ways to deploy a WAR. By renaming the TightBlog WAR to TightBlog.war and placing it in the webapps directory of a running Tomcat instance (one method), you should be able to access TightBlog at `http[s]://mydomain:port/TightBlog` (the /TightBlog portion comes from the name of the WAR.)  Another way to deploy is to use the <a href="https://tomcat.apache.org/tomcat-8.5-doc/manager-howto.html">Tomcat Manager application</a>.
+Refer to the Tomcat documentation for information on the various ways to deploy a WAR. By renaming the TightBlog WAR to tightblog.war and placing it in the webapps directory of a running Tomcat instance (one method), you should be able to access TightBlog at `https://mydomain:port/tightblog`.  Or, rename it to ROOT.war to access the application from https://mydomain:port/` alone.  Another way to deploy is to use the <a href="https://tomcat.apache.org/tomcat-8.5-doc/manager-howto.html">Tomcat Manager application</a>.
 
 ### Start TightBlog!
 
-Finally, navigate to http://localhost:8080/TightBlog to complete the installation: create the database tables, set up the admin account, set server runtime config options, and create your first blog.
+Finally, navigate to https://localhost:8443/tightblog to complete the installation: create the database tables, set up the admin account, set server runtime config options, and create your first blog.
