@@ -56,8 +56,6 @@ database.jdbc.password=tiger
 
 Notes:
 
-* The above configuration relies on the default `db` value for authentication.method, use 'ldap' for <a href="https://cwiki.apache.org/confluence/display/roller/roller+5.1+with+LDAP">LDAP Authentication</a>.
-
 * TightBlog uses [EclipseLink](http://www.eclipse.org/eclipselink/#jpa) by default as its JPA implementation.  
 <a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.  (For JNDI discussed below, this configuration should be done within your app container's context configuration instead.)
 
