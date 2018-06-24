@@ -2,20 +2,20 @@ Below is an illustration of the templates list page in TightBlog:
 
 ![Templates Tab](https://raw.githubusercontent.com/gmazza/tightblog/master/etc/Templates.png)
 
-A blog theme consists of multiple templates, where each template is of a given [ComponentType](https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/apache/roller/weblogger/pojos/Template.java#L42).  The templating language for all templates is [Thymeleaf](https://www.thymeleaf.org/).  TightBlog comes pre-packaged with three different themes, all fully customizable per-blogger (if allowed by the blog administrator).  Further, at installation time, themes can be added or removed as explained in the Installation wiki pages.
+A blog theme consists of multiple templates, where each template is of a given [ComponentType](https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/pojos/Template.java#L44).  The templating language for all templates is [Thymeleaf](https://www.thymeleaf.org/).  TightBlog comes pre-packaged with three different themes, all fully customizable per-blogger (if allowed by the blog administrator).  Further, at installation time, themes can be added or removed as explained in the Installation wiki pages.
 
 <table>
 <thead>
 <tr><th>ComponentType</th><th>Min - Max</th><th>Purpose</th><th>Sample</th></tr>
 </thead>
 <tbody>
-<tr><td>Weblog</td><td>1 - 1</td><td>Renders the front (main) page of the weblog</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/weblog.html">weblog.html from the Rolling theme</a></td></tr>
+<tr><td>Weblog</td><td>1 - 1</td><td>Renders the front (main) page of the weblog</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/weblog.html">weblog.html</a> from the Rolling theme</td></tr>
 <tr><td>permalink</td><td>0 - 1</td><td>Renders a single blog entry on its own page, e.g., a URL ending `bloghandle/entry/my-blog-entry`.  Defaults to theme's Weblog template if not provided.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/permalink.html">permalink.html</a> from the Gaurav theme (the Rolling theme relies on default)</td></tr>
-<tr><td>search</td><td>0 - 1</td><td>A search results page if using TightBlog's internal search functionality instead of external tools like Google.  Defaults to theme's Weblog template if not provided.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/searchResults.html">searchResults.html</a> from gaurav theme</td></tr>
-<tr><td>stylesheet</td><td>0 - unlimited</td><td>Any CSS file called by another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/basic-custom.css">basic-custom.css from the Rolling theme</a></td></tr>
-<tr><td>javascript</td><td>0 - unlimited</td><td>Any JavaScript file called by another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/js/searchhi.js">searchhi.js from the Gaurav theme</a></td></tr>
-<tr><td>Custom Internal</td><td>0 - unlimited</td><td>A template which is not directly retrievable from a browser URL but is instead activated from another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/day.html">day.html from Rolling theme</a></td></tr>
-<tr><td>Custom External</td><td>0 - unlimited</td><td>A template which has its own URL `.../bloghandle/page/{page name}` for viewing in a browser.  Used when bloggers wish to create a webpage containing any arbitrary information.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/archives.html">archives.html from Gaurav theme</a></td></tr>
+<tr><td>search</td><td>0 - 1</td><td>A search results page if using TightBlog's internal search functionality instead of external tools like Google.  Defaults to theme's Weblog template if not provided.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/searchResults.html">searchResults.html</a> from Gaurav theme</td></tr>
+<tr><td>stylesheet</td><td>0 - unlimited</td><td>Any CSS file called by another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/basic-custom.css">basic-custom.css</a> from the Rolling theme</td></tr>
+<tr><td>javascript</td><td>0 - unlimited</td><td>Any JavaScript file called by another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/js/searchhi.js">searchhi.js</a> from the Gaurav theme</td></tr>
+<tr><td>Custom Internal</td><td>0 - unlimited</td><td>A template which is not directly retrievable from a browser URL but is instead activated from another template.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/rolling/day.html">day.html</a> from Rolling theme</td></tr>
+<tr><td>Custom External</td><td>0 - unlimited</td><td>A template which has its own URL `.../bloghandle/page/{page name}` for viewing in a browser.  Used when bloggers wish to create a webpage containing any arbitrary information.</td><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/blogthemes/gaurav/archives.html">archives.html</a> from Gaurav theme</td></tr>
 </tbody>
 </table>
 
