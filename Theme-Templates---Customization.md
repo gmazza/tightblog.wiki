@@ -1,11 +1,11 @@
-Templates are written in a mixture of HTML and <a href="http://velocity.apache.org/">Apache Velocity</a>, the latter being used to pull object data and generate HTML in its place.  See the templates in the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/webapp/blogthemes">blogthemes subdirectories</a> for many examples.
+Templates used to support a blog are written in HTML, CSS, JavaScript, etc. and frequently employ <a href="https://www.thymeleaf.org/">Thymeleaf</a> to retrieve object data and generate more code in its place.  See the templates in the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/webapp/blogthemes">blogthemes subdirectories</a> for many examples.  Good to review this code to see how everything works for designing your own themes and templates.
 
 TightBlog provides several <em>models</em>, or objects, to templates for which it can obtain the data necessary to render blog entries, comments, blogroll listings, etc.  The models made available by TightBlog are defined within the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/java/org/tightblog/rendering/model">models</a> package, and the precise models available for each type of weblog request (a <em>ModelSet</em>) are defined (and customizable) in the <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml">spring-beans.xml</a> configuration file.
 
 <table>
 <caption>Models provided by TightBlog</caption>
 <thead>
-<tr><td>Model</td><td>Subclass Of</td><td>Name in Velocity</td><td>Purpose</td></tr>
+<tr><td>Model</td><td>Subclass Of</td><td>Name in Thymeleaf</td><td>Purpose</td></tr>
 </thead>
 <tbody>
 <tr><td><a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/rendering/model/PageModel.java">PageModel</a></td><td></td><td>$model</td><td>Most common model, retrieves all blog-specific information: entries, comments, categories, etc.</td></tr>
@@ -25,28 +25,27 @@ These Models are in turn grouped together in the <a href="https://github.com/gma
 </thead>
 <tbody>
 <tr><td>PageModelSet</td><td>Standard rending of blog pages</td><td>page, utilities, url</td></tr>
-<tr><td>PreviewModelSet</td><td>Blog entry and theme previews prior to publishing</td><td>page, utilities, url</td></tr>
+<tr><td>PreviewModelSet</td><td>Blog entry previews prior to publishing and theme-switch previews for bloggers prior to switching themes</td><td>page, utilities, url</td></tr>
 <tr><td>FeedModelSet</td><td>Atom Feed generation</td><td>feed, utilities, url</td></tr>
 <tr><td>SearchModelSet</td><td>Blog reader text searching</td><td>searchResults, utilities, url</td></tr>
 <tr><td>SiteModelSet</td><td>Additional model added to front-page weblog, both page and feeds for site-wide data</td><td>site</td></tr>
 </tbody>
 </table>
 
+<em>Note:</em>  The Thymeleaf names given above ($utils, $model, etc.) are defined by the getModelName() method in each of the Models, and are tied via a Java Map to the Model class using them (i.e., Map&lt;String, Model>) in the <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/rendering/processors/AbstractProcessor.java#L37">Model.getModelMap()</a> method called by the Processors (e.g., <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/rendering/processors/PageProcessor.java">PageProcessor</a>) when tasked with rendering a page.  Any two or more models which should not be provided at the same time (due to overlapping functionality) are given the same name (`$model`) to guard against them being simultaneously available in the model map.
 
-<em>Note:</em>  The Velocity names given above ($utils, $model, etc.) are defined by the getModelName() method in each of the Models, and are tied via a Java Map to the Model class using them (i.e., Map&lt;String, Model>) in the <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/rendering/model/Model.java#L47">Model.getModelMap()</a> method called by the Processors (e.g., <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/java/org/tightblog/rendering/processors/PageProcessor.java">PageProcessor</a>) when tasked with rendering a page.  Any two or more models which should not be provided at the same time (due to overlapping functionality) are given the same name (`$model`) to guard against them being simultaneously defined in the model map.
-
-The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  The objects that may be retrieved from the Models are generally a subset of those available in the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/java/org/tightblog/pojos">pojos</a> folder.  In cases of accessors, the "get" stem can be omitted.  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
+The public methods of any model provided to the templates may be called by the template, and in cases where those methods return objects, those object's public methods are also available to the template.  The objects that may be retrieved from the Models are generally a subset of those available in the <a href="https://github.com/gmazza/tightblog/tree/master/app/src/main/java/org/tightblog/pojos">pojos</a> folder.  For example, URLModel defines the following method to get the URL of a resource (image, etc.) associated with a theme:
 
 <pre>
-public String themeResource(String theme, String filePath) { 
-    return getSite() + "/themes/" + theme + "/" + filePath;
-}
+public String getThemeResourceURL(String theme, String filePath) {
+        return urlStrategy.getThemeResourceURL(theme, filePath);
+    }
 </pre>
 
-Within a Velocity template, the above method may be called as follows:
+Within a Thymeleaf template, the above method may be called as follows:
 
 <pre>
-&lt;script type="application/x-javascript" src="$url.themeResource('gaurav', 'js/searchhi.js')">&lt;/script>
+&lt;script type="application/x-javascript" th:src="${url.getThemeResourceURL('gaurav', 'js/searchhi.js')}">&lt;/script>
 </pre>
 
 Another example, of getting a pojo's data from a model, the PageModel defines the following method:
@@ -55,9 +54,12 @@ Another example, of getting a pojo's data from a model, the PageModel defines th
 public Weblog getWeblog() { return ...; }
 </pre>
 
-...from which in the Velocity template, any of Weblog's fields having a public getXXX() accessor can be obtained as follows:
+...from which in the Thymeleaf template, any of Weblog's fields having a public getXXX() accessor can be obtained as follows:
 
 <pre>
-&lt;p>$model.weblog.name&lt;/p>
-&lt;p>$model.weblog.description&lt;/p>
+&lt;h1 class="page-header" th:utext="${model.weblog.name + ' '}">
+   &lt;small th:utext="${model.weblog.tagline}">xxx&lt;/small>
+&lt;/h1>
 </pre>
+
+Note the model.weblog.name in the example above is an abbreviated way of requesting model.getWeblog().getName().
