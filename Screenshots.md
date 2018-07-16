@@ -1,4 +1,4 @@
-Below are the screenshots for the TightBlog UI.  Note TightBlog is a blog server as opposed to a single-blog editing tool, so there are administration pages for handling users and setting rules for all blogs which are accessible only by those defined as blog server admins.  There are also the normal blog-specific editing and administration pages handled usually by each individual blogger.
+Below are the screenshots for the TightBlog UI.  Note TightBlog is a blog server as opposed to a single-blog editing tool, so there are administration pages for handling users and setting rules for all blogs which are accessible only by those defined as blog server admins.  There are also the normal blog-specific editing and administration pages handled by each individual blogger.
 
 ### New User Registration 
 Shown the very first time TightBlog starts.  The first user created is automatically the blog server admin, additional admins may also be declared on the User Administration page (shown later).  This page is also used for regular new bloggers thereafter when the "Register" link is clicked.
@@ -12,7 +12,7 @@ By default, Google Authenticator (i.e., 6-number entry from one's smartphone) is
 
 ### Login Window
 
-Note the third field for Google Authenticator code entry will not appear if mfa.use=OFF as discussed above.  In cases where the Admin deletes a user's QR code on the User Administration page (to obtain a new one for the user), this field can be left blank for the user's next login, however they will be immediate sent to the Scan QR Code page above to obtain a new QR code.
+Note the third field for Google Authenticator code entry will not appear if mfa.use=OFF as discussed above.  In cases where the Admin deletes a user's QR code on the User Administration page (to obtain a new one for the user), this field can be left blank for the user's next login, however they will be immediately sent to the Scan QR Code page above to obtain a new QR code.
 
 ![Login](https://github.com/gmazza/tightblog/blob/master/etc/tb-login.png)
 
@@ -76,31 +76,31 @@ Likewise, list of comments for maintenance.  Spam-detected comments are in pink,
 
 ### Categories Page
 
-Blogs must have at least one category (even if not displayed on the blog).  Here you can maintain, add, delete categories as well as see how frequently you are using them.  If you choose to delete a category that has blog entries you must first choose another category to move those entries to.
+Blogs must have at least one category (even if not displayed on the blog).  Here you can maintain, add, delete categories as well as see how frequently you are using them.  If you choose to delete a category that has blog entries the ensuing popup will have you specify another category to move those entries to.
 
 ![Categories](https://github.com/gmazza/tightblog/blob/master/etc/tb-categories.png)
 
 ### Tags page
 
-Similar to the Categories Page but a little more functional.  Here you have the ability to add a new tag for all articles having a given tag, delete a tag, or rename a tag.  If you rename a tag to a tag that already exists, all articles not already having that latter tag will have it added, e.g., if 5 articles have just a Programming tag, 3  have just a Java tag, and 2 have both Java and Programming, renaming Java to Programming will result in ten articles having just the Programming tag.
+Similar to the Categories Page, with slightly different functionality.  Here you have the ability to add a new tag for all articles having a given tag, delete a tag, or rename a tag.  If you rename a tag to a tag that already exists, all articles not already having that latter tag will have it added, e.g., if 5 articles have a Programming tag, 3 have a Java tag, and 2 have both Java and Programming, renaming Java to Programming will result in ten articles having just the Programming tag.
 
 ![Tags](https://github.com/gmazza/tightblog/blob/master/etc/tb-tags.png)
 
 ### Blogroll page
 
-If you choose to use (blogrolls can also be manually stored within the theme), a convenient way of keeping your blogroll items if you switch between themes.
+Called by blog themes for determining the items to place in the blog's blogroll.  Blogrolls can also be manually coded within the theme template and this screen disregarded.
 
 ![Blogroll](https://github.com/gmazza/tightblog/blob/master/etc/tb-blogroll.png)
 
 ### Media File Uploads
 
-Allows the blogger to load images and MP3's for subsequent inclusion within blog entries.  (The Blog Entry Edit page has a popup for choosing images uploaded here for inclusion into the blog entry text.)  Anything uploaded is immediately publicly accessible via its URI given on the Media File Edit page (below).  The blog server admin on the Global Settings page has the ability to specify upload size limits and allowed/prohibited file extensions and MIME types, as well as whether or not to allow Media File uploads at all (it may be desired to store images and the like external to TightBlog.).
+Allows the blogger to load images and MP3's for subsequent inclusion within blog entries.  (The Blog Entry Edit page has a popup for choosing media files uploaded here for inclusion into the blog entry text.)  Anything uploaded is immediately publicly accessible via its URL given on the Media File Edit page (below).  The blog server admin on the Global Settings page has the ability to specify upload size limits and allowed/prohibited file extensions and MIME types, as well as whether or not to allow Media File uploads at all (it may be desired to store images and the like external to TightBlog.).
 
 ![Media File List](https://github.com/gmazza/tightblog/blob/master/etc/tb-mediafiles.png)
 
 ### Media File Add/Edit
 
-Used for uploading individual media files as well as specifying HTML attributes that will be provided in the anchor tags generated for selected Media Files (where relevant).  Note attributes specified here hold only for subsequent inclusion of the media file in blog entries, if changed after including in a blog entry the anchor tags within those entries may also need manual updating.
+Used for uploading individual media files as well as specifying HTML attributes that will be provided in the anchor tags generated for selected Media Files (where relevant).  Specifying attributes here is optional, they can also be manually placed in the anchors inserted in the blog text.  Note attributes specified here hold only for subsequent inclusion of the media file in blog entries, if changed after including in a blog entry the anchor tags within those entries may also need manual updating.
 
 ![Media File Edit](https://github.com/gmazza/tightblog/blob/master/etc/tb-mediafileedit.png)
 
@@ -118,11 +118,11 @@ Overriding or creating new templates for your theme on the previous page brings 
 
 ### Change Theme
 
-A blog theme is a collection of templates used to render your blog's pages, a collection that is easily modifiable via the Template editing pages above.  However, for a wholesale change in the blog theme, or for a customized theme that you would want all bloggers to use, you can change to a different theme here.  Three are provided by default, with additional themes loadable by creating and adding them into the TightBlog distribution.  However note that when switching themes, template overrides created from the previous theme that would collide with the new theme would get deleted, so you may wish to back up your templates offline before doing a theme switch.
+A blog theme is a collection of templates used to render your blog's pages, a collection that is easily modifiable via the Template editing pages above.  However, for a wholesale change in the blog theme, or for a customized theme that you would want all bloggers to use, you can change to a different theme here.  Three are provided by default, with additional themes loadable by creating and adding them into the TightBlog distribution.  However note that when switching themes, template overrides created from the previous theme that would collide with the new theme will get deleted, so you may wish to back up your custom templates offline before doing a theme switch.
 
 ![Change Theme](https://github.com/gmazza/tightblog/blob/master/etc/tb-changetheme.png)
 
 ### Members Tab
-This is where the blogger may invite other bloggers in the system to share in the blog's maintenance with the specified blog roles.  (It is here also when a blog server admin, if desired to create the blogs for incoming users, would assign the "owner" or other role to the blogger.)  Note the "owner" role confirms all rights as the original blog owner, including the right to delete the blog.  Contributors may not directly publish blog entries, but can create and edit them and are provided a "Submit as Draft" button that emails blog owners and publishers to review and publish the blog entry if desired.
+This is where the blogger may invite other bloggers in the system to share in the blog's maintenance with the specified blog roles.  It is here also when a blog server admin, if desired to create the blogs for incoming users, would assign the "owner" or other role to the blogger.  Note the "owner" role confers all rights as the original blog owner, including the right to delete the blog.  Contributors may not directly publish blog entries, but can create and edit them and are provided a "Submit as Draft" button that emails blog owners and publishers to review and publish the blog entry if desired.
 
 ![Members](https://github.com/gmazza/tightblog/blob/master/etc/tb-blogmembers.png)
