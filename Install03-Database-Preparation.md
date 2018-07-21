@@ -1,6 +1,6 @@
 While the TightBlog installation process will create the database tables, you'll need to have a database created to hold the tables and also a database username and password to access it.  The below provide some sample scripts that can be leveraged for this purpose (your database administrator, if you have one, can normally do this for you using whatever process normally used to create databases).
 
-__WARNING__ These are sample scripts, for security use different usernames & passwords, and good to choose a different database name as well.
+__WARNING__ These are sample scripts, for security of course use different usernames & passwords, and good to choose a different database name as well.
 
 ### MySQL
 
