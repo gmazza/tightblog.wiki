@@ -14,7 +14,8 @@ mediafiles.storage.dir=/home/gmazza/tbfiles/mediafiles
 search.enabled=false
 #search.index.dir=/home/gmazza/tbfiles/searchindex
 
-database.configurationType=jdbc
+# Requiring Google Authentication (MFA) for logins, REQUIRED is default
+#mfa.use=OFF
 
 #MySQL sample
 database.jdbc.driverClass=com.mysql.jdbc.Driver
@@ -57,7 +58,7 @@ database.jdbc.password=tiger
 Notes:
 
 * TightBlog uses [EclipseLink](http://www.eclipse.org/eclipselink/#jpa) by default as its JPA implementation.  
-<a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.  (For JNDI discussed below, this configuration should be done within your app container's context configuration instead.)
+<a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.
 
 * The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the scripts in `src/main/resources/sql/{your database}`, just remove this option.
 
@@ -108,52 +109,6 @@ In the below override file, the **commentValidatorList** bean defined in [spring
 
 &lt;/beans:beans>
 </pre>
-
-### JNDI configuration (optional)
-
-The database and/or mail options can also be configured via JNDI instead of the property files, as explained in this <a href="https://github.com/gmazza/tightblog/blob/master/app/src/main/webapp/META-INF/context.xml-example">sample context.xml</a> in the TightBlog distribution.  This would perhaps be done to take advantage of the application server's mail configuration or database connection pooling functionality.  Remove the above mail and/or database configuration from the properties file and replace with the following (using the JNDI name values appropriate for your configuration):
-
-<pre>
-   database.configurationType=jndi
-   database.jndi.name=java:comp/env/jdbc/TightBlogdb
-   mail.jndi.name=java:comp/env/mail/Session
-</pre> 
-
-Instead of creating and configuring a context.xml in the WAR, you may <a href="http://tomcat.apache.org/tomcat-8.5-doc/config/context.html#Defining_a_context">store this configuration with Tomcat</a> in the tomcat/conf/server.xml file.  For example, with the same mail connection as above:
-
-<pre>
-      &lt;Host name="localhost"  appBase="webapps" 
-            unpackWARs="true" autoDeploy="true"> 
-
-        &lt;Context 
-          path="/TightBlog" 
-          docBase="TightBlog" 
-          antiResourceLocking="false"> 
-          &lt;Resource name="mail/Session" 
-            auth="Container" 
-            type="javax.mail.Session" 
-
-            mail.transport.protocol="smtp" 
-            mail.smtp.host="smtp.gmail.com" 
-            ...rest of properties same as above or (if using Gmail) in embedded tightblog.properties file...
-          /> 
-        &lt;/Context> 
-      &lt;/Host> 
-</pre>
-
-* To use JNDI for mail, in addition to the servlet container configuration mentioned above, the following entries will need to be added to your Spring XML override file in the Tomcat lib folder, configured as follows:
-
-<pre>
-    &lt;beans:bean id="jndiMailSession" class="org.springframework.jndi.JndiObjectFactoryBean">
-        &lt;beans:property name="jndiName" value="${mail.jndi.name}"/>
-    &lt;/beans:bean>
-
-    &lt;beans:bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
-        &lt;beans:property name="session" ref="jndiMailSession"/>
-    &lt;/beans:bean>
-</pre>
-
-The above will override the standard property file-based mail configuration.
 
 ### Add JDBC Driver and JavaMail API Files
 
