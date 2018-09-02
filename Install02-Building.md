@@ -10,7 +10,7 @@ First, let's make sure you have everything you need to install and run TightBlog
 
 * An SMTP mail server or a Google gmail or similar account to send email notifications (new user, new comment, etc.).  For the latter, best to create a new account just for the server instead of a personal one, as you have to store its password in the configuration.  
 
-* Apache Maven (any relatively recent version), to build the TightBlog WAR file.
+* Gradle (any relatively recent version), to build the TightBlog WAR file.
 
 * (Optional) Additional blog themes besides the three that TightBlog ships with.  While the TightBlog UI allows theme customization, you may find it faster to preload an already defined theme for bloggers to use.
 
@@ -18,6 +18,6 @@ First, let's make sure you have everything you need to install and run TightBlog
 
 1. From the [releases page](https://github.com/gmazza/tightblog/releases), download and uncompress either the ZIP or .tar.gz versions.  
 
-1. If you have any weblog themes you wish to add (or remove) from your TightBlog installation, do so now from the `tightblog/src/main/webapp/themes` folder.
+1. If you have any weblog themes you wish to add (or remove) from your TightBlog installation, do so now from the `tightblog/src/main/webapp/blogthemes` folder.
 
-1. From the tightblog folder, run `mvn clean install` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the tightblog.war that you will deploy on your servlet container will be located in the `target` folder.  If you plan on making this the default application for Tomcat, rename the file to ROOT.war before deploying it.
+1. From the tightblog folder, run `gradle clean build` to generate your TightBlog war.  (It may take a few minutes to download needed dependencies the first time, but afterwards a full build should take less than a minute.)  Once done, the tightblog-*.war that you will deploy on your servlet container will be located in the `build/libs` folder.  If you plan on making this the default application for Tomcat, rename the file to ROOT.war before deploying it.
