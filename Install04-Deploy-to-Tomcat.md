@@ -18,23 +18,23 @@ search.enabled=false
 #mfa.use=OFF
 
 #MySQL sample
-database.jdbc.driverClass=com.mysql.jdbc.Driver
-database.jdbc.connectionURL=jdbc:mysql://localhost:3306/tightblogdb?autoReconnect=true&useUnicode=true&characterEncoding=utf-8&mysqlEncoding=utf8
-database.jdbc.username=scott
-database.jdbc.password=tiger
+spring.datasource.driverClassName=com.mysql.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:3306/tightblogdb?autoReconnect=true&useUnicode=true&characterEncoding=utf-8&mysqlEncoding=utf8
+spring.datasource.username=scott
+spring.datasource.password=tiger
 
 #PostgreSQL sample
-#database.jdbc.driverClass=org.postgresql.Driver
-#database.jdbc.connectionURL=jdbc:postgresql://localhost:5432/pgsqltightblog
-#database.jdbc.username=scott
-#database.jdbc.password=tiger
+#spring.datasource.driverClassName=org.postgresql.Driver
+#spring.datasource.url=jdbc:postgresql://localhost:5432/pgsqltightblog
+#spring.datasource.username=scott
+#spring.datasource.password=tiger
 
 #Derby sample
-#database.jdbc.driverClass=org.apache.derby.jdbc.ClientDriver
-#database.jdbc.connectionURL=jdbc:derby://localhost:1527//home/gmazza/work/tightblog-dbs/MYTIGHTBLOGDB
+#spring.datasource.driverClassName=org.apache.derby.jdbc.ClientDriver
+#spring.datasource.url=jdbc:derby://localhost:1527//home/gmazza/work/tightblog-dbs/MYTIGHTBLOGDB
 #Derby doesn't use authentication, any values below would be fine.
-#database.jdbc.username=app
-#database.jdbc.password=app
+#spring.datasource.username=app
+#spring.datasource.password=app
 
 # EclipseLink debugging (if needed for troubleshooting)
 # eclipselink.logging.file=/home/gmazza/work/apache-tomcat-x.y.z/logs/eclipselink-tomcat.log
@@ -42,17 +42,16 @@ database.jdbc.password=tiger
 
 # Mail config sample for a gmail account, uncomment config once filled in with real data.
 #If using Gmail, only the following two properties need be defined (rest configured in parent tightblog.properties)
-#mail.smtp.user=blah.blah@gmail.com
-#mail.smtp.password=blahspassword
+#spring.mail.username=blah.blah@gmail.com
+#spring.mail.password=blahspassword
 #If not using Gmail, configure these values additionally
-#mail.transport.protocol=smtp
-#mail.smtp.host=smtp.gmail.com
-#mail.smtp.port=587
-#mail.smtp.auth=true
-#mail.smtp.starttls.enable=true
-#mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
-#mail.smtp.socketFactory.port=587
-#mail.smtp.socketFactory.fallback=false
+#spring.mail.host=smtp.gmail.com
+#spring.mail.port=587
+#spring.mail.properties.mail.smtp.auth = true
+#spring.mail.properties.mail.smtp.starttls.enable = true
+#spring.mail.properties.mail.smtp.socketFactory.class = javax.net.ssl.SSLSocketFactory
+#spring.mail.properties.mail.smtp.connectiontimeout = 60000
+#spring.mail.properties.mail.smtp.timeout = 60000
 </pre>
 
 Notes:
