@@ -111,11 +111,11 @@ In the below override file, the **commentValidatorList** bean defined in [spring
 
 ### Add JDBC Driver and JavaMail API Files
 
-You will also need to place some additional jars in the Tomcat `lib` directory (they won't work within the TightBlog WAR):
+You may also need to place some additional jars in the Tomcat `lib` directory:
 
 * JDBC Driver Jars, normally `mysql-connnector-java-xxx-bin.jar` if you're using MySQL, `postgresql-xxxx.jar` for PostgreSQL, or `derbyclient.jar` for Derby. Once they are in your classpath, TightBlog's database subsystem will be able to find and use them.  Download them from your database vendor/provider.
 
-* Java Mail and Activation. Download from GitHub (https://javaee.github.io/javamail/).
+* <a href="https://mvnrepository.com/artifact/org.slf4j/slf4j-api/1.7.25">SLF4J API</a>, if not already there.
 
 ### Tomcat: Set URI Encoding 
 TightBlog supports internationalization (I18N), but on Tomcat some additional configuration is necessary. You must ensure that Tomcat's URI encoding is set to UTF-8. You can do this by editing the Tomcat configuration file conf/server.xml and adding URIEncoding=”UTF-8” to each connector element, as shown below:
