@@ -61,7 +61,7 @@ Notes:
 
 * The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the scripts in `src/main/resources/sql/{your database}`, just remove this option.
 
-* The Java mail properties listed above are defined <a href="https://javamail.java.net/nonav/docs/api/com/sun/mail/smtp/package-summary.html">here</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
+* The Java mail properties are explained in <a href="https://www.baeldung.com/spring-email">this Baeldung article</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
 ### Spring XML Configuration Overriding (optional)
 
@@ -109,7 +109,7 @@ In the below override file, the **commentValidatorList** bean defined in [spring
 &lt;/beans:beans>
 </pre>
 
-### Add JDBC Driver and JavaMail API Files
+### Add JDBC Driver and (potentially) SLF4J library to Tomcat
 
 You may also need to place some additional jars in the Tomcat `lib` directory:
 
