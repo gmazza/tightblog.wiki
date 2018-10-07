@@ -14,8 +14,8 @@ mediafiles.storage.dir=/home/gmazza/tbfiles/mediafiles
 search.enabled=false
 #search.index.dir=/home/gmazza/tbfiles/searchindex
 
-# Requiring Google Authentication (MFA) for logins, REQUIRED is default
-#mfa.use=OFF
+# Requiring Google Authentication (MFA) for logins, enabled is default
+#mfa.enabled=false
 
 #MySQL sample
 spring.datasource.driverClassName=com.mysql.jdbc.Driver
@@ -59,7 +59,7 @@ Notes:
 * TightBlog uses [EclipseLink](http://www.eclipse.org/eclipselink/#jpa) by default as its JPA implementation.  
 <a href="http://stackoverflow.com/questions/15119095/eclipselink-connection-pooling">By default</a>, EclipseLink's connection pool uses a minimum and maximum of 32 connections.  This can be [customized](http://www.eclipse.org/eclipselink/documentation/2.4/jpa/extensions/p_connection_pool.htm) if desired, by adding <code>eclipselink.connection-pool.*</code> properties to the above configuration.
 
-* The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the scripts in `src/main/resources/sql/{your database}`, just remove this option.
+* The above installation.type=auto results in TightBlog conveniently creating (and on subsequent upgrades, updating) the database tables for you on initial startup, overriding the default of "manual".  If you wish to create the tables yourself using the script for your database in `src/main/resources/dbscripts`, just remove this option.
 
 * The Java mail properties are explained in <a href="https://www.baeldung.com/spring-email">this Baeldung article</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
@@ -128,7 +128,7 @@ Make sure you do this for every connector through which you use TightBlog. For e
 
 ### Tomcat: Setup SSL
 
-TightBlog's WAR is configured to use 100% SSL by default, make sure you follow the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> to activate SSL on the container.
+TightBlog's WAR is configured to use SSL on every page by default, make sure you follow the <a href="https://tomcat.apache.org/tomcat-8.5-doc/ssl-howto.html">Tomcat Guide</a> to activate SSL on the container.
   
 ### Tomcat: Deploy TightBlog 
 Refer to the Tomcat documentation for information on the various ways to deploy a WAR. By renaming the TightBlog WAR to tightblog.war and placing it in the webapps directory of a running Tomcat instance (one method), you should be able to access TightBlog at `https://mydomain:port/tightblog`.  Or, rename it to ROOT.war to access the application from https://mydomain:port/` alone.  Another way to deploy is to use the <a href="https://tomcat.apache.org/tomcat-8.5-doc/manager-howto.html">Tomcat Manager application</a>.
