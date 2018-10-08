@@ -63,52 +63,6 @@ Notes:
 
 * The Java mail properties are explained in <a href="https://www.baeldung.com/spring-email">this Baeldung article</a>.  Note the email account defined above will appear in the “From:” line of notification email messages sent to blog owners (and, if they select “Notify me of further comments”, blog commenters) so take care not to use a email account you wish to keep private.
 
-### Spring XML Configuration Overriding (optional)
-
-The Spring XML configuration files used by TightBlog are defined in the contextConfigLocation in its web.xml, but note in at least one case (spring-app.xml) a config file imports another (spring-beans.xml) not listed.  Should you wish to override any of the Spring XML configuration, that can be done by adding a tightblog-custom.xml similar to the below in your Tomcat lib folder.  This configuration will be picked up upon a restart of TightBlog.
-
-In the below override file, the **commentValidatorList** bean defined in [spring-beans.xml](https://github.com/gmazza/tightblog/blob/master/app/src/main/resources/spring-beans.xml) is being overridden, adding the [Akismet](https://akismet.com/) comment validator plugin including the user-specific Akismet API key necessary to use the service.
-
-<pre>
-&lt;beans:beans xmlns="http://www.springframework.org/schema/security"
-             xmlns:beans="http://www.springframework.org/schema/beans"
-             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xmlns:context="http://www.springframework.org/schema/context"
-             xsi:schemaLocation="http://www.springframework.org/schema/beans
-          http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
-          http://www.springframework.org/schema/context
-          http://www.springframework.org/schema/context/spring-context-4.3.xsd">
-
-    &lt;!-- Below optional but allows for reading in values from the TightBlog properties file -->
-
-    &lt;context:property-placeholder location="classpath:tightblog-custom.properties"
-                                  order="1" ignore-unresolvable="true" ignore-resource-not-found="true"/>
-    &lt;context:property-placeholder location="classpath:org/apache/roller/weblogger/config/tightblog.properties"
-                                  order="2"/>
-
-    &lt;!-- Comment Validators -->
-    &lt;beans:bean id="commentValidatorList" class="org.springframework.beans.factory.config.ListFactoryBean">
-        &lt;beans:property name="sourceList">
-            &lt;beans:list>
-                &lt;!-- Below three validators already defined in the spring-beans.xml file, no override needed if using just these -->
-                &lt;beans:bean class="org.tightblog.rendering.comment.BlacklistCommentValidator">
-                    &lt;beans:property name="weblogManager" ref="weblogManager"/>
-                &lt;/beans:bean>
-                &lt;beans:bean class="org.tightblog.rendering.comment.ExcessLinksCommentValidator"/>
-                &lt;beans:bean class="org.tightblog.rendering.comment.ExcessSizeCommentValidator"/>
-                &lt;!--Additional Akismet plugin being added to default configuration -->
-                &lt;beans:bean class="org.tightblog.rendering.comment.AkismetCommentValidator">
-                    &lt;beans:constructor-arg ref="urlStrategy"/>
-                    &lt;beans:constructor-arg name="apiKey" value="...your API key here..."/>
-                    &lt;beans:property name="deleteBlatantSpam" value="true"/>
-                &lt;/beans:bean>
-            &lt;/beans:list>
-        &lt;/beans:property>
-    &lt;/beans:bean>
-
-&lt;/beans:beans>
-</pre>
-
 ### Add JDBC Driver JARs to Tomcat
 
 * Normally `mysql-connnector-java-xxx-bin.jar` if you're using MySQL, `postgresql-xxxx.jar` for PostgreSQL, or `derbyclient.jar` for Derby. Once they are in your classpath, TightBlog's database subsystem will be able to find and use them.  Download them from your database vendor/provider.
