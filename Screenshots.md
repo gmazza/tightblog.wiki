@@ -38,7 +38,7 @@ A similar tab but for individual bloggers to change their screen name, email add
 
 ### Cache Statistics
 
-Provides information on how efficiently TightBlog is caching incoming HTTP requests, reducing the amount of database and other work needed to return blog pages.
+Provides information on how efficiently TightBlog is returning 304 (Not Modified) codes to client requests, or failing that, cached data, reducing the amount of database and other work needed to generate blog pages.
 
 ![Cache Statistics](https://github.com/gmazza/tightblog/blob/master/etc/tb-cacheddata.png)
 
