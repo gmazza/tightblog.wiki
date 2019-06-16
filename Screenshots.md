@@ -18,11 +18,10 @@ Note the third field for Google Authenticator code entry will not appear if mfa.
 
 ### Blog Server Administration
 
-This screen is accessible only to blog server admins.  It appears after initial registration of the admin as well as by selecting "Global Admin" in the upper right menu.  It is here where you define the runtime rules for all blogs in the system, whether or not new users may register manually, size limits for media file uploads, etc.
+This screen is accessible only to blog server admins.  It appears after initial registration of the admin as well as by selecting "Global Admin" in the upper right menu.  It is here where you define the runtime rules for all blogs in the system, whether or not new users may register manually, etc.
 ![Global Admin - One](https://github.com/gmazza/tightblog/blob/master/etc/tb-globaladmin1.png)
 ![Global Admin - Two](https://github.com/gmazza/tightblog/blob/master/etc/tb-globaladmin2.png)
 ![Global Admin - Three](https://github.com/gmazza/tightblog/blob/master/etc/tb-globaladmin3.png)
-![Global Admin - Four](https://github.com/gmazza/tightblog/blob/master/etc/tb-globaladmin4.png)
 
 ### User Administration
 
@@ -54,6 +53,7 @@ Pressing the "Create New Blog" button on the previous page takes the blogger her
 
 ![Weblog Settings 1](https://github.com/gmazza/tightblog/blob/master/etc/tb-weblogsettings1.png)
 ![Weblog Settings 2](https://github.com/gmazza/tightblog/blob/master/etc/tb-weblogsettings2.png)
+![Weblog Settings 2](https://github.com/gmazza/tightblog/blob/master/etc/tb-weblogsettings3.png)
 
 ### Blog Entry Edit Page
 
