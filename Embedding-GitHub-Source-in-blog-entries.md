@@ -4,7 +4,7 @@ The Thymeleaf template used to output the source code is located [here](https://
 
 ### To activate this functionality:
 
-1. In your application-tbcustom.properties file, set external.github.enabled=true
+1. In your application-tbcustom.properties file, set external.github.enabled=true. (This endpoint is disabled by default.)
 1. To help avoid this endpoint being used externally (it's publicly available if enabled), recommended to also set the external.github.whitelist property to just the specific projects you wish to show source code from.  See [the comments](https://github.com/gmazza/tightblog/blob/master/src/main/resources/application.properties) for this property for more details.
 1. GitHub's servers by default are hit once every six hours to get the source code (if a blog page containing the source code is requested), subsequent requests during this period retrieve a cached object stored by TightBlog.  This means if you change the source code, it will take up to six hours to refresh on the blog page.  This wait period can be adjusted via the githubSourceCache.timeoutHours property.
 1. Up to 500 source code files will be cached by TightBlog, this can be adjusted via the githubSourceCache.maxEntries.
