@@ -13,7 +13,7 @@ The Thymeleaf template used to output the source code is located [here](https://
 
 Add a tag to the blog entry similar to as follows:
 
-&lt;script src="https://localhost/tightblog/gmazza/external/github/gmazza/blog-samples/blob/master/jaxws_handler_tutorial/client/src/main/java/client/ClientHandlers.java?height=300&start=5&end=5&linenums=false"&gt;&lt;/script&gt;
+&lt;script src=&quot;https://localhost/tightblog/gmazza/external/github/gmazza/blog-samples/raw/master/jaxws_handler_tutorial/client/src/main/java/client/ClientHandlers.java?height=300&start=5&end=5&linenums=false"></script&gt;
 
 Replacing "https://localhost/tightblog/gmazza" with the URL to your blog handle.
 
