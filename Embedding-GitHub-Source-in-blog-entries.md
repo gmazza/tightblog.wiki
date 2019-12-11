@@ -1,4 +1,4 @@
-TightBlog starting with version 3.6 provides the ability to embed GitHub source code into blog entries.  (Example [here](https://glenmazza.net/blog/entry/jaxws-handler-tutorial))  This is implemented as an endpoint in TightBlog that queries the GitHub source code and returns the source code to the blog entry via a JavaScript document.write(...) command.
+TightBlog starting with version 3.6 provides the ability to embed GitHub source code into blog entries.  (Example [here](https://glenmazza.net/blog/entry/using-mtom-and-apache-fop))  This is implemented as an endpoint in TightBlog that queries the GitHub source code and returns the source code to the blog entry via a JavaScript document.write(...) command.
 
 The Thymeleaf template used to output the source code is located [here](https://github.com/gmazza/tightblog/blob/master/src/main/webapp/thymeleaf/github-source.html), and customizable styling for same is located in the main CSS file for both the "gaurav" and "rolling" blogthemes (see the div.github* properties [here](https://github.com/gmazza/tightblog/blob/master/src/main/webapp/blogthemes/rolling/rolling.css)).  
 
