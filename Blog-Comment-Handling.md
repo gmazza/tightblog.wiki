@@ -1,4 +1,4 @@
-## Enabling Blog Comments
+## Enabling Blog Commenting
 
 Blogging comments are handled by both the global administrator and individual blog owner, with the latter able to choose more but not less restrictive options.
 
