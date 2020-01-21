@@ -49,7 +49,7 @@ This is the page bloggers normally see upon login.  It lists all the blogs the b
 
 ### Create New (or configure already existing) Weblog
 
-Pressing the "Create New Blog" button on the previous page takes the blogger here, where he or she can specify desired parameters for the new blog (within the permissions set by the Blog Server Admin on the Global Settings page).  Items such as desired theme, whether or not to allow comments, blog entries per page, desired blogging language (HTML/CommonMark/WYSIWYG) etc.
+Pressing the "Create New Blog" button on the previous page takes the blogger here, where he or she can specify desired parameters for the new blog (within the permissions set by the Blog Server Admin on the Global Settings page).  Items such as desired theme, whether or not to allow comments, blog entries per page, desired default blogging input format (HTML or [CommonMark](https://commonmark.org/)) etc.
 
 ![Weblog Settings 1](https://github.com/gmazza/tightblog/blob/master/etc/tb-weblogsettings1.png)
 ![Weblog Settings 2](https://github.com/gmazza/tightblog/blob/master/etc/tb-weblogsettings2.png)
