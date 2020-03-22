@@ -94,13 +94,13 @@ Called by blog themes for determining the items to place in the blog's blogroll.
 
 ### Media File Uploads
 
-Allows the blogger to load images and MP3's for subsequent inclusion within blog entries.  (The Blog Entry Edit page has a popup for choosing media files uploaded here for inclusion into the blog entry text.)  Anything uploaded is immediately publicly accessible via its URL given on the Media File Edit page (below).  The blog server admin on the Global Settings page has the ability to specify upload size limits and allowed/prohibited file extensions and MIME types, as well as whether or not to allow Media File uploads at all (it may be desired to store images and the like external to TightBlog.).
+Allows the blogger to load images and MP3's for subsequent inclusion within blog entries.  Anything uploaded is immediately publicly accessible via its URL given on the Media File Edit page (below).  The blog server admin on the Global Settings page has the ability to specify upload size limits and allowed/prohibited file extensions and MIME types, as well as whether or not to allow Media File uploads at all (it may be desired to store images and the like external to TightBlog.)  Each item has a copy-to-clipboard button that allows for pasting the image HTML, along with any specified anchor, alt and title attributes, in a blog entry editor.
 
 ![Media File List](https://github.com/gmazza/tightblog/blob/master/etc/tb-mediafiles.png)
 
 ### Media File Add/Edit
 
-Used for uploading individual media files as well as specifying HTML attributes that will be provided in the anchor tags generated for selected Media Files (where relevant).  Specifying attributes here is optional, they can also be manually placed in the anchors inserted in the blog text.  Note attributes specified here hold only for subsequent inclusion of the media file in blog entries, if changed after including in a blog entry the anchor tags within those entries may also need manual updating.
+Used for uploading individual media files as well as specifying HTML attributes that will be provided in the anchor tags generated for selected Media Files (where relevant).  Specifying attributes here is optional, they can also be manually placed in the anchors inserted in the blog text.  Note attributes specified here hold only for subsequent inclusion of the media file in blog entries, if changed after including in a blog entry the anchor tags within those entries may need manual updating.
 
 ![Media File Edit](https://github.com/gmazza/tightblog/blob/master/etc/tb-mediafileedit.png)
 
