@@ -59,8 +59,8 @@ Pressing the "Create New Blog" button on the previous page takes the blogger her
 
 This is where blog entries are created and updated.  There's a preview button to see final results prior to publishing.  Nothing is sent to the server without hitting the "Save" button (indeed, that is needed even for Preview).  There is a summary field, that if set, appears by default along with a "Read More" button for multi-entry blog pages (it is not used with the blog entry's permalink), also a Notes page not meant for publishing but just a place for the Blogger to write things down for future reference.
 
-![Edit Entry 1](https://github.com/gmazza/tightblog/blob/master/etc/tb-editentry1.png)
-![Edit Entry 2](https://github.com/gmazza/tightblog/blob/master/etc/tb-editentry2.png)
+![Edit Entry 1](https://github.com/gmazza/tightblog/blob/master/etc/tb-entryedit1.png)
+![Edit Entry 2](https://github.com/gmazza/tightblog/blob/master/etc/tb-entryedit2.png)
 
 ### Entries Page
 
