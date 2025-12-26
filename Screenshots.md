@@ -25,7 +25,9 @@ This screen is accessible only to blog server admins.  It appears after initial 
 
 ### User Administration
 
-Again only for blog server admins.  Can reset passwords and QR codes for bloggers needing it.  It is here also where you approve or reject new blogger registration requests, deactivate users, etc.  TB presently does not have "delete user" functionality, that would have to be done through the database, however deactivation alone prevents further logins by the user.
+Again only for blog server admins.  Can reset passwords and QR codes for bloggers needing it.  It is here also where new blogger registration requests are approved or rejected, users deactivated, etc.  TB presently does not have "delete user" functionality, that would have to be done through the database, however deactivation alone prevents further logins by the user.
+
+The lower part of the screen allows admins to attach users to blogs created by other users, allowing for multiple people to update the same blog.  Note the "owner" role confers all rights as the original blog owner, including the right to delete the blog.  The more limited "post" role allows for creating and deleting blog entries and comment management, but not the blog's design (templates, blogroll, etc.)
 
 ![User Admin](https://github.com/gmazza/tightblog/blob/master/etc/tb-useradmin.png)
 
@@ -122,7 +124,3 @@ A blog theme is a collection of templates used to render your blog's pages, a co
 
 ![Change Theme](https://github.com/gmazza/tightblog/blob/master/etc/tb-changetheme.png)
 
-### Members Tab
-This is where the blogger may invite other bloggers in the system to share in the blog's maintenance with the specified blog roles.  It is here also when a blog server admin, if desired to create the blogs for incoming users, would assign the "owner" or other role to the blogger.  Note the "owner" role confers all rights as the original blog owner, including the right to delete the blog.  Contributors may not directly publish blog entries, but can create and edit them and are provided a "Submit as Draft" button that emails blog owners and publishers to review and publish the blog entry if desired.
-
-![Members](https://github.com/gmazza/tightblog/blob/master/etc/tb-blogmembers.png)
